@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gagan HL - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #141e30, #243b55);
+      color: #fff;
+      scroll-behavior: smooth;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    /* --- HERO SECTION --- */
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap-reverse;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      padding: 20px;
+      text-align: left;
+      animation: slideInLeft 1s ease;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .hero-text .tags {
+      color: #00ffe5;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    .hero-img {
+      flex: 1;
+      min-width: 250px;
+      text-align: center;
+      animation: slideInRight 1s ease;
+    }
+    .hero-img img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.5s ease;
+    }
+    .hero-img img:hover {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    @keyframes slideInLeft {
+      from {opacity: 0; transform: translateX(-50px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+    @keyframes slideInRight {
+      from {opacity: 0; transform: translateX(50px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+    nav a:hover, nav a.active {
+      background: #00ffe5;
+      color: #121212;
+    }
+
+    section {
+      max-width: 950px;
+      margin: 60px auto;
+      padding: 30px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00ffe5;
+    }
+
+    ul li {
+      list-style: none;
+      background: rgba(255,255,255,0.1);
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    ul li:hover {
+      background: #00ffe5;
+      color: #121212;
+      transform: scale(1.03);
+    }
+    .project, .experience {
+      background: rgba(255,255,255,0.07);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .project:hover, .experience:hover {
+      transform: scale(1.03);
+      background: #00ffe5;
+      color: #121212;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #bbb;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    /* THEME BUTTON */
+    .theme-toggle {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #00ffe5;
+      color: #121212;
+      border: none;
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .theme-toggle:hover {
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    @media(max-width:768px){
+      header { flex-direction: column-reverse; text-align: center; }
+      .hero-text { text-align: center; }
+      .hero-img img { width: 180px; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-text">
+      <h1>Gagan H L</h1>
+      <p>Information Science Engineer passionate about <strong>Web Development</strong>, <strong>UI/UX Design</strong>, and <strong>Problem Solving</strong>.</p>
+      <p class="tags">🚀 Web Developer | 🎨  UI/UX Designer | 💡 Innovator</p>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero-img">
+      <img src="gagan1.jpg" alt="Gagan HL">
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m <strong>Gagan H L</strong>, an Information Science & Engineering student at <strong>SJBIT, Bangalore</strong> with a <strong>CGPA of 8.76</strong>. Passionate about Web Development, UI/UX Design, and Data Structures & Algorithms, I enjoy building creative, efficient, and user-friendly digital solutions. Recently, I interned at <strong>Sasken Technologies</strong>, where I built a real-time metrics aggregator using multithreading and socket programming.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li><strong>Languages:</strong> C, C++, Python (Basic), OOPs, DSA</li>
+      <li><strong>Frontend:</strong> HTML, CSS, JavaScript, React.js, Bootstrap</li>
+      <li><strong>Backend:</strong> Node.js, Express.js</li>
+      <li><strong>Database:</strong> MySQL, MongoDB</li>
+      <li><strong>UI/UX:</strong> Figma, Canva, Wireframing, Prototyping</li>
+      <li><strong>Other Tools:</strong> Git, GitHub, Linux, VS Code</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Krishi Mart</h3>
+      <p>Online platform connecting farmers and buyers directly to ensure fair trade and transparency.</p>
+    </div>
+    <div class="project">
+      <h3>News App</h3>
+      <p>Real-time news aggregator using NewsAPI & Web Speech API with voice accessibility features.</p>
+    </div>
+    <div class="project">
+      <h3>Wheels World</h3>
+      <p>Figma-based prototype for a secondhand car marketplace with an intuitive UI and smart filters.</p>
+    </div>
+    <div class="project">
+      <h3>UrTime</h3>
+      <p>Location-based platform to connect people with nearby work opportunities within minutes.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="experience">
+      <h3>Summer Intern – Sasken Technologies (May–July 2025)</h3>
+      <p>Developed a real-time metrics aggregator using multithreading and socket programming to balance server load efficiently.</p>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul>
+      <li>UI/UX Design – Simplilearn</li>
+      <li>OOPs Concepts – Coding Ninjas</li>
+      <li>Full Stack Web Development – Simplilearn</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="https://leetcode.com/u/gagangowdahl/">LeetCode</a></li>
+      <li><a href="https://www.hackerrank.com/profile/gagangaganhl">HackerRank</a></li>
+      <li><a href="https://www.linkedin.com/in/gagan-h-l-875677263/">LinkedIn</a></li>
+      <li><a href="https://github.com/Gagangowdahl">GitHub</a></li>
+      <li><a href="mailto:gagangaganhl@gmail.com">gagangaganhl@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Gagan HL. All Rights Reserved.</p>
+  </footer>
+
+  <button class="theme-toggle" id="themeToggle">☀️</button>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    sections.forEach(sec => observer.observe(sec));
+
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = true;
+    themeToggle.addEventListener('click', ()=>{
+      dark = !dark;
+      if(!dark){
+        document.body.style.background = 'linear-gradient(135deg, #f8f9fa, #dde1e7)';
+        document.body.style.color = '#121212';
+        themeToggle.textContent = '🌙';
+      } else {
+        document.body.style.background = 'linear-gradient(120deg, #141e30, #243b55)';
+        document.body.style.color = '#fff';
+        themeToggle.textContent = '☀️';
+      }
+    });
+  </script>
+</body>
+</html>
